@@ -1,0 +1,6 @@
+# .gitignore
+*.db
+*.pyc
+__pycache__/
+.env
+*.ova
