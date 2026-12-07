@@ -1,0 +1,11 @@
+services:
+  juiceshop:
+    image: bkimminich/juice-shop
+    container_name: juiceshop
+    ports:
+      - "3000:3000"
+    networks:
+      - soc-lab
+networks:
+  soc-lab:
+    driver: bridge
