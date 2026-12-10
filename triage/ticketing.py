@@ -1,24 +1,56 @@
-import sqlite3, uuid
+import sqlite3
+import uuid
 from jinja2 import Template
 from datetime import datetime
+from triage.dedup import correlate, register_new
 
-def write_ticket(rule_id, attacker_ip, risk_score, risk_label, time_to_detect):
-    ticket_id = f"WEB- {datetime.now().strftime('%Y%m%d-%H%M%S')}"
 
-    conn = sqlite3.connect('triage/tickets.db')
-    conn.execute("""
-        INSERT INTO tickets (ticket_id, scenario_id, domain, attacker_ip,
-            wazuh_rule_id, risk_score, risk_label, detected, time_to_detect_s, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
-    """, (ticket_id, "WEB-001", "web", attacker_ip, rule_id,
-          risk_score, risk_label, time_to_detect, datetime.now().isoformat()))
+def update_hit_count(ticket_id: str, hit_count: int):
+    conn = sqlite3.connect("triage/tickets.db")
+    conn.execute(
+        "UPDATE tickets SET hit_count = ? WHERE ticket_id = ?",
+        (hit_count, ticket_id),
+    )
     conn.commit()
     conn.close()
 
+
+def write_ticket(rule_id, attacker_ip, risk_score, risk_label, time_to_detect):
+    is_duplicate, existing_ticket_id, hit_count = correlate(attacker_ip, rule_id)
+
+    if is_duplicate:
+        update_hit_count(existing_ticket_id, hit_count)
+        print(f"Correlated into existing ticket {existing_ticket_id} (hit #{hit_count})")
+        return existing_ticket_id
+
+    ticket_id = f"WEB-{datetime.now().strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:4]}"
+
+    conn = sqlite3.connect("triage/tickets.db")
+    conn.execute(
+        """
+        INSERT INTO tickets (ticket_id, scenario_id, domain, attacker_ip,
+                             wazuh_rule_id, risk_score, risk_label, detected, time_to_detect_s,
+                             hit_count, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, 1, ?)
+        """,
+        (ticket_id, "WEB-001", "web", attacker_ip, rule_id,
+         risk_score, risk_label, time_to_detect, datetime.now().isoformat()),
+    )
+    conn.commit()
+    conn.close()
+
+    register_new(attacker_ip, rule_id, ticket_id)
+
     tpl = Template(open("reports/template.md.j2").read())
-    output = tpl.render(ticket_id=ticket_id, attacker_ip=attacker_ip,
-                         risk_score=risk_score, risk_label=risk_label,
-                         time_to_detect_s=round(time_to_detect, 1), detected=True)
+    output = tpl.render(
+        ticket_id=ticket_id, attacker_ip=attacker_ip,
+        risk_score=risk_score, risk_label=risk_label,
+        time_to_detect_s=round(time_to_detect, 1), detected=True,
+        hit_count=1,
+    )
+
     with open(f"reports/generated/{ticket_id}.md", "w") as f:
         f.write(output)
+
+    print(f"DETECTED — new ticket {ticket_id}")
     return ticket_id
