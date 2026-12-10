@@ -1,0 +1,1 @@
+ALTER TABLE tickets ADD COLUMN hit_count INTEGER DEFAULT 1;
