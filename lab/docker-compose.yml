@@ -2,10 +2,27 @@ services:
   juiceshop:
     image: bkimminich/juice-shop
     container_name: juiceshop
-    ports:
-      - "3000:3000"
+    expose:
+      - "3000"
     networks:
       - soc-lab
+    # NOTE: no "ports" mapping here anymore — only the proxy is exposed to
+    # the host now. Juice Shop itself is only reachable from inside the
+    # soc-lab network, via the proxy below.
+
+  proxy:
+    image: nginx:alpine
+    container_name: juiceshop-proxy
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./juiceshop_access.log:/var/log/nginx/access.log
+    depends_on:
+      - juiceshop
+    networks:
+      - soc-lab
+
 networks:
   soc-lab:
     driver: bridge

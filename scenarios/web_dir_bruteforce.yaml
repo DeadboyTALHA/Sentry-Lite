@@ -1,0 +1,16 @@
+scenario_id: WEB-003
+name: "Directory Brute-Force - Juice Shop"
+domain: web
+mitre:
+  tactic: "Reconnaissance"
+  technique: "T1595"
+attack:
+  type: dir_bruteforce
+  tool: "gobuster"
+  command: "gobuster dir -u http://localhost:3000 -w wordlist.txt"
+detection:
+  expect_rule_id: "100105"
+  expect_log_source: "lab/juiceshop_access.log"
+  timeout_seconds: 60
+output:
+  ticket_dir: "reports/generated"

@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Sentry-Lite Shift Summary</title>
+<style>
+    body { font-family: -apple-system, Arial, sans-serif; max-width: 800px; margin: 40px auto; color: #1c1f24; }
+    h1 { border-bottom: 3px solid #2563eb; padding-bottom: 8px; }
+    .stat-row { display: flex; gap: 16px; margin: 20px 0; }
+    .stat-box { flex: 1; background: #f3f4f6; border-radius: 8px; padding: 16px; text-align: center; }
+    .stat-box .num { font-size: 28px; font-weight: bold; color: #1e3a8a; }
+    .stat-box .label { font-size: 12px; color: #64748b; text-transform: uppercase; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th { background: #2563eb; color: white; padding: 8px; text-align: left; font-size: 13px; }
+    td { padding: 8px; border-bottom: 1px solid #e5e7eb; font-size: 13px; }
+    .CRITICAL { color: #b91c1c; font-weight: bold; }
+    .HIGH { color: #d97706; font-weight: bold; }
+    .MEDIUM { color: #2563eb; }
+    .LOW { color: #16a34a; }
+</style>
+</head>
+<body>
+    <h1>Sentry-Lite Shift Summary</h1>
+    <p>Generated: 2026-12-11 16:11:12</p>
+    <div class="stat-row">
+        <div class="stat-box"><div class="num">2</div><div class="label">Total Incidents</div></div>
+        <div class="stat-box"><div class="num">1</div><div class="label">Critical</div></div>
+        <div class="stat-box"><div class="num">0</div><div class="label">High</div></div>
+        <div class="stat-box"><div class="num">4</div><div class="label">Total Raw Hits</div></div>
+    </div>
+    <table>
+        <tr><th>Ticket</th><th>Domain</th><th>Attacker IP</th><th>Risk</th><th>Hits</th><th>Time to Detect</th></tr>
+        
+        <tr>
+            <td>WEB-20261211-161017-974f</td>
+            <td>web</td>
+            <td>10.0.2.15</td>
+            <td class="CRITICAL">CRITICAL (85)</td>
+            <td>3</td>
+            <td>1.2s</td>
+        </tr>
+        
+        <tr>
+            <td>WEB-20261211-160305-9d61</td>
+            <td>web</td>
+            <td>172.18.0.1</td>
+            <td class="MEDIUM">MEDIUM (47)</td>
+            <td>1</td>
+            <td>28.611247539520264s</td>
+        </tr>
+        
+    </table>
+</body>
+</html>

