@@ -1,7 +1,11 @@
+{# reports/template.md.j2 #}
 # Incident Ticket: {{ ticket_id }}
+
 | Field | Value |
 |---|---|
 | Attacker IP | {{ attacker_ip }} |
+| Rule ID | {{ rule_id }} |
+| SQLi Sub-Type | {{ sub_type }} |
 | **Risk Score** | **{{ risk_score }}/100 — {{ risk_label }}** |
 | Time to Detect | {{ time_to_detect_s }}s |
 | Hit Count | {{ hit_count }} |

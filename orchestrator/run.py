@@ -2,14 +2,20 @@
 orchestrator/run.py — reads a scenario.yaml, launches the attack,
 watches the log for a match, and writes a ticket if detected.
 
-Usage:
-    python orchestrator/run.py scenarios/web_sqli_juiceshop.yaml
+UPDATED: kills the attack subprocess (sqlmap, hydra, nmap, etc.) the
+moment a detection fires, instead of letting it run to completion in
+the background. Cleaner for live demos — no more trailing console
+output after "DETECTED" appears.
+
+Usage (run from project root):
+    python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml
 """
 
 import sys
 import subprocess
 import time
 import re
+import signal
 import yaml
 
 from engine.ingest import tail_file
@@ -27,6 +33,34 @@ def extract_ip(log_line: str):
     return ip_match.group(0) if ip_match else "unknown"
 
 
+def stop_attack_process(proc):
+    """
+    Stops the background attack process cleanly.
+    Tries a polite SIGTERM first (gives the tool a chance to clean up),
+    and only force-kills with SIGKILL if it's still alive after 2 seconds.
+    shell=True means Popen's own PID is actually the shell, not sqlmap
+    itself, so we signal the whole process GROUP to make sure the real
+    attack tool dies too, not just its parent shell.
+    """
+    if proc.poll() is not None:
+        return  # already finished on its own, nothing to do
+
+    try:
+        import os
+        os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
+    except (ProcessLookupError, PermissionError):
+        return
+
+    try:
+        proc.wait(timeout=2)
+    except subprocess.TimeoutExpired:
+        try:
+            import os
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+
+
 def run_scenario(scenario_path: str):
     with open(scenario_path, "r") as f:
         scenario = yaml.safe_load(f)
@@ -35,57 +69,75 @@ def run_scenario(scenario_path: str):
         print(f"ERROR: {scenario_path} is empty or invalid YAML.")
         sys.exit(1)
 
-    domain = scenario["domain"]  # "web" or "recon"
-    attack_type = scenario["attack"]["type"]  # "sqli" | "xss" | "ssh_bruteforce" | "port_scan" | "dir_bruteforce"
+    attack_type = scenario["attack"]["type"]
     log_path = scenario["detection"]["expect_log_source"]
-    rule_id = scenario["detection"]["expect_rule_id"]
+    default_rule_id = scenario["detection"]["expect_rule_id"]
     timeout = scenario["detection"].get("timeout_seconds", 120)
     attack_command = scenario["attack"]["command"]
-
-    # Maps the scenario's declared attack type to the matching detection function.
-    # This is the one place you add a line when a new rule is added to rules.py.
-    DETECTORS = {
-        "sqli": match_sqli,
-        "xss": match_xss,
-        "ssh_bruteforce": match_ssh_bruteforce,
-        "port_scan": match_port_scan,
-        "dir_bruteforce": match_dir_bruteforce,
-    }
-    detector = DETECTORS.get(attack_type)
-    if detector is None:
-        print(f"ERROR: unknown attack.type '{attack_type}' — check {scenario_path}")
-        sys.exit(1)
 
     print(f"Running scenario: {scenario.get('name', scenario_path)}")
     print(f"Watching log: {log_path} (timeout {timeout}s)")
 
-    # 1. Launch the attack in the background
-    subprocess.Popen(attack_command, shell=True)
+    # start_new_session=True puts the attack in its own process group,
+    # which is what makes a clean group-kill possible in stop_attack_process
+    attack_proc = subprocess.Popen(attack_command, shell=True, start_new_session=True)
 
-    # 2. Watch the log for a matching line
     start = time.time()
-    for line in tail_file(log_path):
-        if time.time() - start > timeout:
-            print("NOT DETECTED - timeout reached")
-            return None
+    try:
+        for line in tail_file(log_path):
+            if time.time() - start > timeout:
+                print("NOT DETECTED - timeout reached")
+                stop_attack_process(attack_proc)
+                return None
 
-        matched = detector(line)
+            if line is None:
+                # heartbeat tick from tail_file — no new log line yet,
+                # just a chance to re-check the timeout above. Nothing to match.
+                continue
 
-        if matched:
-            ip = extract_ip(line)
-            ti_score = check_ip(ip)
-            risk_score, risk_label = compute_risk(wazuh_severity=10, ti_score=ti_score)
-            ticket = write_ticket(
-                rule_id=rule_id, attacker_ip=ip,
-                risk_score=risk_score, risk_label=risk_label,
-                time_to_detect=time.time() - start,
-            )
-            print(f"DETECTED in {time.time()-start:.1f}s — ticket {ticket}")
-            return ticket
+            sub_type = None
+            rule_id = default_rule_id
+
+            if attack_type == "sqli":
+                matched, sub_type, detected_rule_id = match_sqli(line)
+                if detected_rule_id:
+                    rule_id = detected_rule_id
+            elif attack_type == "xss":
+                matched = match_xss(line)
+            elif attack_type == "ssh_bruteforce":
+                matched = match_ssh_bruteforce(line)
+            elif attack_type == "port_scan":
+                matched = match_port_scan(line)
+            elif attack_type == "dir_bruteforce":
+                matched = match_dir_bruteforce(line)
+            else:
+                print(f"ERROR: unknown attack.type '{attack_type}'")
+                sys.exit(1)
+
+            if matched:
+                ip = extract_ip(line)
+                ti_score = check_ip(ip)
+                risk_score, risk_label = compute_risk(wazuh_severity=10, ti_score=ti_score)
+                ticket = write_ticket(
+                    rule_id=rule_id, attacker_ip=ip,
+                    risk_score=risk_score, risk_label=risk_label,
+                    time_to_detect=time.time() - start,
+                    sub_type=sub_type,
+                )
+                print(f"DETECTED in {time.time()-start:.1f}s — ticket {ticket}")
+
+                print("Stopping attack process...")
+                stop_attack_process(attack_proc)
+
+                return ticket
+    except KeyboardInterrupt:
+        print("\nInterrupted — stopping attack process...")
+        stop_attack_process(attack_proc)
+        raise
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print("Usage: python orchestrator/run.py scenarios/<file>.yaml")
+        print("Usage: python -m orchestrator.run scenarios/<file>.yaml")
         sys.exit(1)
     run_scenario(sys.argv[1])

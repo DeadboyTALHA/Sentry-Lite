@@ -1,3 +1,16 @@
+"""
+dedup.py — Alert deduplication / correlation
+
+Problem it solves: without this, 50 sqlmap requests from the same IP
+within 10 seconds = 50 separate tickets. Real SOCs call this "alert
+fatigue" and it's one of the top reasons analysts miss real incidents.
+
+How it works: keep a small in-memory record per (ip, rule_id) pair.
+If a new hit arrives within WINDOW_SECONDS of the last one for that
+same pair, bump the hit_count on the EXISTING ticket instead of
+creating a new one. Otherwise, start a fresh ticket.
+"""
+
 import time
 
 WINDOW_SECONDS = 30  # hits from the same IP+rule within this window = same incident

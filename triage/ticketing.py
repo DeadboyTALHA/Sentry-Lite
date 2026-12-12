@@ -15,7 +15,7 @@ def update_hit_count(ticket_id: str, hit_count: int):
     conn.close()
 
 
-def write_ticket(rule_id, attacker_ip, risk_score, risk_label, time_to_detect):
+def write_ticket(rule_id, attacker_ip, risk_score, risk_label, time_to_detect, sub_type=None):
     is_duplicate, existing_ticket_id, hit_count = correlate(attacker_ip, rule_id)
 
     if is_duplicate:
@@ -29,12 +29,12 @@ def write_ticket(rule_id, attacker_ip, risk_score, risk_label, time_to_detect):
     conn.execute(
         """
         INSERT INTO tickets (ticket_id, scenario_id, domain, attacker_ip,
-                             wazuh_rule_id, risk_score, risk_label, detected, time_to_detect_s,
-                             hit_count, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, 1, ?)
+            wazuh_rule_id, risk_score, risk_label, detected, time_to_detect_s,
+            hit_count, mitre_technique, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, 1, ?, ?)
         """,
         (ticket_id, "WEB-001", "web", attacker_ip, rule_id,
-         risk_score, risk_label, time_to_detect, datetime.now().isoformat()),
+         risk_score, risk_label, time_to_detect, sub_type or "", datetime.now().isoformat()),
     )
     conn.commit()
     conn.close()
@@ -42,15 +42,12 @@ def write_ticket(rule_id, attacker_ip, risk_score, risk_label, time_to_detect):
     register_new(attacker_ip, rule_id, ticket_id)
 
     tpl = Template(open("reports/template.md.j2").read())
-    output = tpl.render(
-        ticket_id=ticket_id, attacker_ip=attacker_ip,
-        risk_score=risk_score, risk_label=risk_label,
-        time_to_detect_s=round(time_to_detect, 1), detected=True,
-        hit_count=1,
-    )
-
+    output = tpl.render(ticket_id=ticket_id, attacker_ip=attacker_ip,
+                         risk_score=risk_score, risk_label=risk_label,
+                         time_to_detect_s=round(time_to_detect, 1), detected=True,
+                         hit_count=1, sub_type=sub_type or "n/a", rule_id=rule_id)
     with open(f"reports/generated/{ticket_id}.md", "w") as f:
         f.write(output)
 
-    print(f"DETECTED — new ticket {ticket_id}")
+    print(f"DETECTED ({sub_type or rule_id}) — new ticket {ticket_id}")
     return ticket_id
