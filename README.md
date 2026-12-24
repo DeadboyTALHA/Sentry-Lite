@@ -15,7 +15,7 @@ Built for **CSE496 Ethical Hacking**, scoped to two domains on purpose: **Web Se
 | 1 | **Multi-variant SQLi detection** | Classifies attacks into 4 real sub-types — boolean-blind, UNION-based, time-based, error-based — each with its own rule ID, not one generic "SQLi happened" flag |
 | 2 | **XSS detection** | Flags `<script>`, `onerror=`, `javascript:` payloads in web traffic |
 | 3 | **Nmap port scan detection** | Frequency-based: fires when one IP touches many distinct ports in a short window |
-| 4 | **Directory brute-force detection** | Flags rapid repeated 404s from one IP — the signature of `gobuster`/`dirb` |
+| 4 | **Directory brute-force detection** | Flags rapid repeated "not found" responses from one IP — the signature of `gobuster`/`dirb`. The expected status code is configurable per scenario, since not every target signals "not found" with a conventional 404 (see note below) |
 | 5 | **SSH brute-force detection** | Fires after N failed logins from one IP within a time window |
 | 6 | **MITRE ATT&CK mapping** | Every scenario is tagged with its real technique ID (T1190, T1110, T1046, etc.) |
 | 7 | **Severity trend report** | One command, instant terminal summary — counts by severity, domain, and SQLi sub-type |
@@ -38,7 +38,7 @@ sentry-lite/
 ├── scenarios/        # One YAML per attack — the contract the orchestrator reads
 ├── reports/          # Jinja2 ticket template + generated/ output + shift_summary.py
 ├── scorecard/        # build_scorecard.py (CSV) + severity_report.py (terminal summary)
-├── lab/              # docker-compose.yml (Juice Shop + nginx proxy), attack scripts
+├── lab/              # docker-compose.yml (Juice Shop + nginx proxy), conn_logger.py, wordlist.txt
 └── docs/             # architecture, ethics/scope, roadmap
 ```
 
@@ -74,7 +74,7 @@ docker-compose up -d
 cd ..
 ```
 
-Confirm it's up:
+Confirm it's up (wait a few seconds after `up -d` — Juice Shop's Node backend needs a moment to finish booting, or you'll briefly see `502 Bad Gateway` instead of a real response):
 ```bash
 docker ps        # expect: juiceshop AND juiceshop-proxy, both "Up"
 curl -i http://localhost:3000/rest/user/login -X POST -H "Content-Type: application/json" -d '{"email":"a","password":"a"}'
@@ -121,8 +121,8 @@ Available scenarios:
 python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml       # SQLi (all 4 sub-types)
 python -m orchestrator.run scenarios/web_xss_juiceshop.yaml        # XSS
 python -m orchestrator.run scenarios/web_dir_bruteforce.yaml       # Directory brute-force
-python -m orchestrator.run scenarios/recon_ssh_bruteforce.yaml     # SSH brute-force
-python -m orchestrator.run scenarios/recon_nmap_scan.yaml          # Nmap port scan
+python -m orchestrator.run scenarios/recon_ssh_bruteforce.yaml     # SSH brute-force (see note below)
+python -m orchestrator.run scenarios/recon_nmap_scan.yaml          # Nmap port scan (see note below)
 ```
 
 **Expected output:**
@@ -133,6 +133,24 @@ DETECTED (boolean_blind) — new ticket WEB-20261212-180749-07a7
 DETECTED in 3.6s — ticket WEB-20261212-180749-07a7
 Stopping attack process...
 ```
+
+### Note on the directory brute-force scenario
+
+Juice Shop's `/rest/` API does not return a conventional `404` for unmatched routes — it throws an unhandled `500` instead (confirmed directly by probing the live API, not assumed). `match_dir_bruteforce` accepts a configurable `not_found_status` so this scenario correctly watches for `500`, while a different, more conventional target could use `404`. The scenario's gobuster command also needs `--exclude-length 2484` — this excludes Juice Shop's one genuine wildcard-length response, which otherwise makes gobuster refuse to run (it correctly detects that every guessed path appears to "match").
+
+### Note on the Nmap scenario
+
+This scenario needs a listener on the target to register connection attempts, since standard tools like `iptables` logging don't produce output in a format our regex expects. Start it first, in the background:
+
+```bash
+python3 lab/conn_logger.py &
+```
+
+Then replace `REPLACE_WITH_UBUNTU_IP` in `scenarios/recon_nmap_scan.yaml` with your Ubuntu target VM's real IP (find it with `ip addr show` on the Ubuntu VM — look for the Host-Only adapter's `inet` address, usually `192.168.56.x`) before running the scenario. Confirm connectivity first with `ping <ubuntu-ip>` from Kali.
+
+### Note on the SSH brute-force scenario
+
+This one is different from the others: it reads `/var/log/auth.log`, which only exists on the Ubuntu target itself, not on the Kali attacker machine. The orchestrator must be run **on the Ubuntu VM directly** for this specific scenario — running it from Kali will always fail with `FileNotFoundError`, since that log file genuinely doesn't exist there.
 
 ---
 
@@ -161,7 +179,7 @@ python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml
 python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml
 python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml
 ```
-First run creates a new ticket; the next two should say `Correlated into existing ticket ... (hit #2)` / `(hit #3)` — same ticket, not three.
+First run creates a new ticket; the next two should say `Correlated into existing ticket ... (hit #2)` / `(hit #3)` — same ticket, not three. Note: dedup only collapses hits within a short correlation window (30s) — runs spaced further apart will correctly create separate tickets.
 
 ```bash
 sqlite3 triage/tickets.db "SELECT ticket_id, attacker_ip, hit_count FROM tickets ORDER BY created_at DESC LIMIT 1;"
@@ -193,6 +211,16 @@ cat scorecard/coverage_scorecard.csv
 docker ps                                  # both containers "Up"?
 tail -5 lab/juiceshop_access.log           # requests actually logging?
 sqlite3 triage/tickets.db "SELECT COUNT(*) FROM tickets;"
+```
+
+### Resetting the database for a clean demo count
+
+`tickets.db` accumulates history across every session by design. For a clean count during a live demo or viva, reset it first:
+
+```bash
+rm triage/tickets.db
+sqlite3 triage/tickets.db < triage/schema.sql
+sqlite3 triage/tickets.db < triage/migration_add_hit_count.sql
 ```
 
 ---

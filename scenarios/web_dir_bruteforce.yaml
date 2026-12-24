@@ -1,5 +1,5 @@
 scenario_id: WEB-003
-name: "Directory Brute-Force - Juice Shop"
+name: "Directory Brute-Force - Juice Shop API"
 domain: web
 mitre:
   tactic: "Reconnaissance"
@@ -7,7 +7,12 @@ mitre:
 attack:
   type: dir_bruteforce
   tool: "gobuster"
-  command: "gobuster dir -u http://localhost:3000 -w wordlist.txt"
+  # Juice Shop's /rest/ API throws an unhandled 500 for unmatched routes
+  # (confirmed directly - not a conventional 404). --exclude-length 2484
+  # excludes the one genuine wildcard-length response so gobuster can
+  # actually run instead of refusing due to a false "every path matches".
+  command: "gobuster dir -u http://localhost:3000/rest -w lab/wordlist.txt -q --exclude-length 2484"
+not_found_status: 500
 detection:
   expect_rule_id: "100105"
   expect_log_source: "lab/juiceshop_access.log"

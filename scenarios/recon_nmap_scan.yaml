@@ -7,7 +7,16 @@ mitre:
 attack:
   type: port_scan
   tool: "nmap"
-  command: "nmap -sS -p- <target-ip>"
+  # IMPORTANT: replace REPLACE_WITH_UBUNTU_IP below with your Ubuntu VM's
+  # real IP address before running this scenario (e.g. 192.168.56.102).
+  # Find it by running `ip addr show` ON the Ubuntu VM and looking for the
+  # Host-Only adapter's "inet" address.
+  #
+  # Also start the listener BEFORE running this scenario:
+  #   python3 lab/conn_logger.py &
+  # Port list matches exactly what lab/conn_logger.py listens on (9 ports;
+  # 3000 is deliberately excluded since the proxy already owns it).
+  command: "nmap -sT -p 21,22,23,25,443,3306,8080,8443,9000 10.0.2.15"
 detection:
   expect_rule_id: "100104"
   expect_log_source: "lab/connections.log"

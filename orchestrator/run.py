@@ -109,7 +109,8 @@ def run_scenario(scenario_path: str):
             elif attack_type == "port_scan":
                 matched = match_port_scan(line)
             elif attack_type == "dir_bruteforce":
-                matched = match_dir_bruteforce(line)
+                not_found_status = scenario.get("not_found_status", 404)
+                matched = match_dir_bruteforce(line, not_found_status=not_found_status)
             else:
                 print(f"ERROR: unknown attack.type '{attack_type}'")
                 sys.exit(1)

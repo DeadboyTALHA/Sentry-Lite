@@ -1,0 +1,10 @@
+admin
+login
+api
+rest
+assets
+config
+backup
+test
+dashboard
+uploads
