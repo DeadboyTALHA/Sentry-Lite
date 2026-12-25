@@ -2,7 +2,7 @@
 
 **A lightweight, custom-built SOC triage pipeline — no Wazuh, no ELK, just Python.**
 
-Sentry-Lite watches live logs for real attacks (SQL injection, XSS, SSH brute-force, port scans, directory brute-force), enriches detections with threat intelligence, scores them by risk, deduplicates repeated hits into single incidents, and writes out analyst-ready Markdown tickets — all from a detection engine the team built from scratch.
+Sentry-Lite watches live logs for real attacks (SQL injection, XSS, port scans, directory brute-force), enriches detections with threat intelligence, scores them by risk, deduplicates repeated hits into single incidents, and writes out analyst-ready Markdown tickets — all from a detection engine the team built from scratch.
 
 Built for **CSE496 Ethical Hacking**, scoped to two domains on purpose: **Web Security** and **Network Recon**, with depth over breadth.
 
@@ -16,12 +16,11 @@ Built for **CSE496 Ethical Hacking**, scoped to two domains on purpose: **Web Se
 | 2 | **XSS detection** | Flags `<script>`, `onerror=`, `javascript:` payloads in web traffic |
 | 3 | **Nmap port scan detection** | Frequency-based: fires when one IP touches many distinct ports in a short window |
 | 4 | **Directory brute-force detection** | Flags rapid repeated "not found" responses from one IP — the signature of `gobuster`/`dirb`. The expected status code is configurable per scenario, since not every target signals "not found" with a conventional 404 (see note below) |
-| 5 | **SSH brute-force detection** | Fires after N failed logins from one IP within a time window |
-| 6 | **MITRE ATT&CK mapping** | Every scenario is tagged with its real technique ID (T1190, T1110, T1046, etc.) |
-| 7 | **Severity trend report** | One command, instant terminal summary — counts by severity, domain, and SQLi sub-type |
-| 8 | **Threat intel enrichment** | Every attacker IP is checked against AbuseIPDB's reputation database |
-| 9 | **Alert deduplication** | Repeated hits from the same IP+rule collapse into ONE ticket with a rising hit-count, instead of flooding your queue |
-| 10 | **Shift summary report** | A single HTML page rolling up every incident — stat cards, severity colors, a full table |
+| 5 | **MITRE ATT&CK mapping** | Every scenario is tagged with its real technique ID (T1190, T1110, T1046, etc.) |
+| 6 | **Severity trend report** | One command, instant terminal summary — counts by severity, domain, and SQLi sub-type |
+| 7 | **Threat intel enrichment** | Every attacker IP is checked against AbuseIPDB's reputation database |
+| 8 | **Alert deduplication** | Repeated hits from the same IP+rule collapse into ONE ticket with a rising hit-count, instead of flooding your queue |
+| 9 | **Shift summary report** | A single HTML page rolling up every incident — stat cards, severity colors, a full table |
 | — | **Risk scoring** | Combines rule severity (70%) + threat intel score (30%) into one 0–100 risk score and label |
 | — | **Clean attack termination** | Kills the live attack process the instant a detection fires — no trailing noise in your demo |
 | — | **Coverage scorecard** | Exports every result to CSV: scenario, detected (Y/N), time-to-detect, risk score |
@@ -121,7 +120,6 @@ Available scenarios:
 python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml       # SQLi (all 4 sub-types)
 python -m orchestrator.run scenarios/web_xss_juiceshop.yaml        # XSS
 python -m orchestrator.run scenarios/web_dir_bruteforce.yaml       # Directory brute-force
-python -m orchestrator.run scenarios/recon_ssh_bruteforce.yaml     # SSH brute-force (see note below)
 python -m orchestrator.run scenarios/recon_nmap_scan.yaml          # Nmap port scan (see note below)
 ```
 
@@ -148,10 +146,6 @@ python3 lab/conn_logger.py &
 
 Then replace `REPLACE_WITH_UBUNTU_IP` in `scenarios/recon_nmap_scan.yaml` with your Ubuntu target VM's real IP (find it with `ip addr show` on the Ubuntu VM — look for the Host-Only adapter's `inet` address, usually `192.168.56.x`) before running the scenario. Confirm connectivity first with `ping <ubuntu-ip>` from Kali.
 
-### Note on the SSH brute-force scenario
-
-This one is different from the others: it reads `/var/log/auth.log`, which only exists on the Ubuntu target itself, not on the Kali attacker machine. The orchestrator must be run **on the Ubuntu VM directly** for this specific scenario — running it from Kali will always fail with `FileNotFoundError`, since that log file genuinely doesn't exist there.
-
 ---
 
 ## 🧪 Testing
@@ -172,7 +166,7 @@ print(match_sqli(\"' UNION SELECT username,password FROM users--\"))
 cat reports/generated/*.md | tail -10
 ```
 
-### Confirm deduplication (Feature 9)
+### Confirm deduplication (Feature 8)
 
 ```bash
 python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml
@@ -185,13 +179,13 @@ First run creates a new ticket; the next two should say `Correlated into existin
 sqlite3 triage/tickets.db "SELECT ticket_id, attacker_ip, hit_count FROM tickets ORDER BY created_at DESC LIMIT 1;"
 ```
 
-### Severity report (Feature 7)
+### Severity report (Feature 6)
 
 ```bash
 python scorecard/severity_report.py
 ```
 
-### Shift summary (Feature 10)
+### Shift summary (Feature 9)
 
 ```bash
 python reports/shift_summary.py

@@ -2,11 +2,6 @@
 orchestrator/run.py — reads a scenario.yaml, launches the attack,
 watches the log for a match, and writes a ticket if detected.
 
-UPDATED: kills the attack subprocess (sqlmap, hydra, nmap, etc.) the
-moment a detection fires, instead of letting it run to completion in
-the background. Cleaner for live demos — no more trailing console
-output after "DETECTED" appears.
-
 Usage (run from project root):
     python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml
 """
@@ -20,7 +15,7 @@ import yaml
 
 from engine.ingest import tail_file
 from engine.rules import (
-    match_sqli, match_xss, match_ssh_bruteforce,
+    match_sqli, match_xss,
     match_port_scan, match_dir_bruteforce,
 )
 from engine.enrich import check_ip
@@ -34,23 +29,13 @@ def extract_ip(log_line: str):
 
 
 def stop_attack_process(proc):
-    """
-    Stops the background attack process cleanly.
-    Tries a polite SIGTERM first (gives the tool a chance to clean up),
-    and only force-kills with SIGKILL if it's still alive after 2 seconds.
-    shell=True means Popen's own PID is actually the shell, not sqlmap
-    itself, so we signal the whole process GROUP to make sure the real
-    attack tool dies too, not just its parent shell.
-    """
     if proc.poll() is not None:
-        return  # already finished on its own, nothing to do
-
+        return
     try:
         import os
         os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
     except (ProcessLookupError, PermissionError):
         return
-
     try:
         proc.wait(timeout=2)
     except subprocess.TimeoutExpired:
@@ -74,12 +59,13 @@ def run_scenario(scenario_path: str):
     default_rule_id = scenario["detection"]["expect_rule_id"]
     timeout = scenario["detection"].get("timeout_seconds", 120)
     attack_command = scenario["attack"]["command"]
+    # NEW: per-scenario override for what "not found" looks like on this
+    # target. Defaults to 404; Juice Shop's /rest/ API needs 500 instead.
+    not_found_status = scenario.get("not_found_status", 404)
 
     print(f"Running scenario: {scenario.get('name', scenario_path)}")
     print(f"Watching log: {log_path} (timeout {timeout}s)")
 
-    # start_new_session=True puts the attack in its own process group,
-    # which is what makes a clean group-kill possible in stop_attack_process
     attack_proc = subprocess.Popen(attack_command, shell=True, start_new_session=True)
 
     start = time.time()
@@ -91,8 +77,6 @@ def run_scenario(scenario_path: str):
                 return None
 
             if line is None:
-                # heartbeat tick from tail_file — no new log line yet,
-                # just a chance to re-check the timeout above. Nothing to match.
                 continue
 
             sub_type = None
@@ -104,12 +88,9 @@ def run_scenario(scenario_path: str):
                     rule_id = detected_rule_id
             elif attack_type == "xss":
                 matched = match_xss(line)
-            elif attack_type == "ssh_bruteforce":
-                matched = match_ssh_bruteforce(line)
             elif attack_type == "port_scan":
                 matched = match_port_scan(line)
             elif attack_type == "dir_bruteforce":
-                not_found_status = scenario.get("not_found_status", 404)
                 matched = match_dir_bruteforce(line, not_found_status=not_found_status)
             else:
                 print(f"ERROR: unknown attack.type '{attack_type}'")
@@ -126,10 +107,8 @@ def run_scenario(scenario_path: str):
                     sub_type=sub_type,
                 )
                 print(f"DETECTED in {time.time()-start:.1f}s — ticket {ticket}")
-
                 print("Stopping attack process...")
                 stop_attack_process(attack_proc)
-
                 return ticket
     except KeyboardInterrupt:
         print("\nInterrupted — stopping attack process...")

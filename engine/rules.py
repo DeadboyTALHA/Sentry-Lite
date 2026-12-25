@@ -41,21 +41,6 @@ def match_xss(log_line: str):
     match = XSS_PATTERN.search(log_line)
     return match.group(0) if match else None
 
-_failed_attempts = defaultdict(list)
-SSH_FAIL_PATTERN = re.compile(r"Failed password .* from (\d+\.\d+\.\d+\.\d+)")
-
-def match_ssh_bruteforce(log_line: str, threshold=5, window_seconds=30):
-    match = SSH_FAIL_PATTERN.search(log_line)
-    if not match:
-        return None
-    ip = match.group(1)
-    now = time.time()
-    _failed_attempts[ip].append(now)
-    _failed_attempts[ip] = [t for t in _failed_attempts[ip] if now - t <= window_seconds]
-    if len(_failed_attempts[ip]) >= threshold:
-        return ip
-    return None
-
 _connection_attempts = defaultdict(list)
 CONN_PATTERN = re.compile(r"from (\d+\.\d+\.\d+\.\d+).*?port (\d+)")
 
@@ -75,10 +60,11 @@ def match_port_scan(log_line: str, port_threshold=7, window_seconds=10):
     return None
 
 _404_attempts = defaultdict(list)
-# NOT_FOUND_PATTERN is configurable per-status-code because not every
-# target returns a conventional 404 for unmatched paths. Juice Shop's
-# /rest/ API throws an unhandled 500 for unmatched routes instead of a
-# clean 404 - confirmed directly against its real behavior, not assumed.
+
+# Configurable per-status-code because not every target returns a
+# conventional 404 for unmatched paths. Juice Shop's /rest/ API throws
+# an unhandled 500 for unmatched routes instead - confirmed directly
+# by probing the live endpoint, not assumed from convention.
 def _not_found_pattern(status_code):
     return re.compile(r'(\d+\.\d+\.\d+\.\d+).*?" ' + str(status_code) + r' ')
 
