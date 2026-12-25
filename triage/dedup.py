@@ -1,52 +1,60 @@
-"""
-dedup.py — Alert deduplication / correlation
-
-Problem it solves: without this, 50 sqlmap requests from the same IP
-within 10 seconds = 50 separate tickets. Real SOCs call this "alert
-fatigue" and it's one of the top reasons analysts miss real incidents.
-
-How it works: keep a small in-memory record per (ip, rule_id) pair.
-If a new hit arrives within WINDOW_SECONDS of the last one for that
-same pair, bump the hit_count on the EXISTING ticket instead of
-creating a new one. Otherwise, start a fresh ticket.
-"""
-
+import sqlite3
 import time
 
-WINDOW_SECONDS = 30  # hits from the same IP+rule within this window = same incident
+WINDOW_SECONDS = 30
 
-# in-memory correlation table: { (ip, rule_id): {"ticket_id": str, "last_seen": float, "hit_count": int} }
-_active_incidents = {}
+
+def _get_conn():
+    return sqlite3.connect("triage/tickets.db")
+
+
+def _ensure_table():
+    conn = _get_conn()
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS correlation (
+            ip TEXT,
+            rule_id TEXT,
+            ticket_id TEXT,
+            last_seen REAL,
+            hit_count INTEGER,
+            PRIMARY KEY (ip, rule_id)
+        )
+    """)
+    conn.commit()
+    conn.close()
 
 
 def correlate(ip: str, rule_id: str):
-    """
-    Call this BEFORE writing a new ticket.
-    Returns:
-        (is_duplicate, ticket_id_or_None, hit_count)
-
-    is_duplicate=True  -> update the existing ticket's hit_count instead of inserting a new row
-    is_duplicate=False -> this is a new incident, go ahead and create a ticket
-    """
-    key = (ip, rule_id)
+    _ensure_table()
     now = time.time()
-    existing = _active_incidents.get(key)
+    conn = _get_conn()
+    row = conn.execute(
+        "SELECT ticket_id, last_seen, hit_count FROM correlation WHERE ip = ? AND rule_id = ?",
+        (ip, rule_id),
+    ).fetchone()
 
-    if existing and (now - existing["last_seen"]) <= WINDOW_SECONDS:
-        existing["last_seen"] = now
-        existing["hit_count"] += 1
-        return True, existing["ticket_id"], existing["hit_count"]
+    if row:
+        ticket_id, last_seen, hit_count = row
+        if (now - last_seen) <= WINDOW_SECONDS:
+            new_count = hit_count + 1
+            conn.execute(
+                "UPDATE correlation SET last_seen = ?, hit_count = ? WHERE ip = ? AND rule_id = ?",
+                (now, new_count, ip, rule_id),
+            )
+            conn.commit()
+            conn.close()
+            return True, ticket_id, new_count
 
-    # no existing incident, or it expired — caller will create a new ticket
-    # and register it via register_new() right after
+    conn.close()
     return False, None, 1
 
 
 def register_new(ip: str, rule_id: str, ticket_id: str):
-    """Call this AFTER creating a new ticket, so future hits correlate to it."""
-    key = (ip, rule_id)
-    _active_incidents[key] = {
-        "ticket_id": ticket_id,
-        "last_seen": time.time(),
-        "hit_count": 1,
-    }
+    _ensure_table()
+    conn = _get_conn()
+    conn.execute(
+        "INSERT OR REPLACE INTO correlation (ip, rule_id, ticket_id, last_seen, hit_count) VALUES (?, ?, ?, ?, 1)",
+        (ip, rule_id, ticket_id, time.time()),
+    )
+    conn.commit()
+    conn.close()
