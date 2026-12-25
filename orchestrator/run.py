@@ -22,6 +22,12 @@ from engine.enrich import check_ip
 from triage.score import compute_risk
 from triage.ticketing import write_ticket
 
+SEVERITY_BY_TYPE = {
+    "sqli": 13,            # highest — direct exploitation, data/auth bypass
+    "xss": 10,
+    "port_scan": 7,        # reconnaissance, not exploitation
+    "dir_bruteforce": 6,   # reconnaissance, lowest signal on its own
+}
 
 def extract_ip(log_line: str):
     ip_match = re.search(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", log_line)
@@ -99,7 +105,8 @@ def run_scenario(scenario_path: str):
             if matched:
                 ip = extract_ip(line)
                 ti_score = check_ip(ip)
-                risk_score, risk_label = compute_risk(wazuh_severity=10, ti_score=ti_score)
+                severity = SEVERITY_BY_TYPE.get(attack_type, 10)
+                risk_score, risk_label = compute_risk(wazuh_severity=severity, ti_score=ti_score)
                 ticket = write_ticket(
                     rule_id=rule_id, attacker_ip=ip,
                     risk_score=risk_score, risk_label=risk_label,
