@@ -61,10 +61,6 @@ def match_port_scan(log_line: str, port_threshold=7, window_seconds=10):
 
 _404_attempts = defaultdict(list)
 
-# Configurable per-status-code because not every target returns a
-# conventional 404 for unmatched paths. Juice Shop's /rest/ API throws
-# an unhandled 500 for unmatched routes instead - confirmed directly
-# by probing the live endpoint, not assumed from convention.
 def _not_found_pattern(status_code):
     return re.compile(r'(\d+\.\d+\.\d+\.\d+).*?" ' + str(status_code) + r' ')
 

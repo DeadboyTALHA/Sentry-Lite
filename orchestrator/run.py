@@ -1,11 +1,3 @@
-"""
-orchestrator/run.py — reads a scenario.yaml, launches the attack,
-watches the log for a match, and writes a ticket if detected.
-
-Usage (run from project root):
-    python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml
-"""
-
 import sys
 import subprocess
 import time
@@ -23,10 +15,10 @@ from triage.score import compute_risk
 from triage.ticketing import write_ticket
 
 SEVERITY_BY_TYPE = {
-    "sqli": 13,            # highest — direct exploitation, data/auth bypass
+    "sqli": 13,
     "xss": 10,
-    "port_scan": 7,        # reconnaissance, not exploitation
-    "dir_bruteforce": 6,   # reconnaissance, lowest signal on its own
+    "port_scan": 7,
+    "dir_bruteforce": 6,
 }
 
 def extract_ip(log_line: str):
@@ -65,9 +57,9 @@ def run_scenario(scenario_path: str):
     default_rule_id = scenario["detection"]["expect_rule_id"]
     timeout = scenario["detection"].get("timeout_seconds", 120)
     attack_command = scenario["attack"]["command"]
-    # NEW: per-scenario override for what "not found" looks like on this
-    # target. Defaults to 404; Juice Shop's /rest/ API needs 500 instead.
     not_found_status = scenario.get("not_found_status", 404)
+    scenario_id = scenario.get("scenario_id", "WEB-001")
+    domain = scenario.get("domain", "web")
 
     print(f"Running scenario: {scenario.get('name', scenario_path)}")
     print(f"Watching log: {log_path} (timeout {timeout}s)")
@@ -112,6 +104,8 @@ def run_scenario(scenario_path: str):
                     risk_score=risk_score, risk_label=risk_label,
                     time_to_detect=time.time() - start,
                     sub_type=sub_type,
+                    scenario_id=scenario_id,
+                    domain=domain,
                 )
                 print(f"DETECTED in {time.time()-start:.1f}s — ticket {ticket}")
                 print("Stopping attack process...")
