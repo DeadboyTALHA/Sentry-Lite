@@ -105,8 +105,20 @@ def run_scenario(scenario_path: str):
 
             # if line is None:
             #     continue
+            # if line is None:
+            #     if attack_proc.poll() is not None:
+            #         print("NOT DETECTED - attack process exited")
+            #         return None
+            #     continue
             if line is None:
-                if attack_proc.poll() is not None:
+                if attack_proc.poll() is not None and not getattr(run_scenario, "_grace_used", False):
+                    # process already exited - give the log tailer one more
+                    # heartbeat's worth of time to catch up before giving up,
+                    # since a fast attack (e.g. a single curl) can finish and
+                    # exit before its own log line has even been read yet.
+                    run_scenario._grace_used = True
+                    continue
+                elif attack_proc.poll() is not None:
                     print("NOT DETECTED - attack process exited")
                     return None
                 continue
