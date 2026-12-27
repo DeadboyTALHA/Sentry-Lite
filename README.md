@@ -12,7 +12,7 @@ Built for **CSE496 Ethical Hacking**, scoped to two domains on purpose: **Web Se
 
 | # | Feature | What it does |
 |---|---|---|
-| 1 | **Multi-variant SQLi detection** | Classifies attacks into 4 real sub-types — boolean-blind, UNION-based, time-based, error-based — each with its own rule ID, not one generic "SQLi happened" flag |
+| 1 | **Multi-variant SQLi detection** | Classifies attacks into 4 real sub-types — boolean-blind, UNION-based, time-based, error-based — each with its own rule ID, not one generic "SQLi happened" flag. Interactively choose which technique to run live (see "Running a Scenario" below) |
 | 2 | **XSS detection** | Flags `<script>`, `onerror=`, `javascript:` payloads in web traffic |
 | 3 | **Nmap port scan detection** | Frequency-based: fires when one IP touches many distinct ports in a short window |
 | 4 | **Directory brute-force detection** | Flags rapid repeated "not found" responses from one IP — the signature of `gobuster`/`dirb`. The expected status code is configurable per scenario, since not every target signals "not found" with a conventional 404 (see note below) |
@@ -21,7 +21,7 @@ Built for **CSE496 Ethical Hacking**, scoped to two domains on purpose: **Web Se
 | 7 | **Threat intel enrichment** | Every attacker IP is checked against AbuseIPDB's reputation database |
 | 8 | **Alert deduplication** | Repeated hits from the same IP+rule collapse into ONE ticket with a rising hit-count, instead of flooding your queue |
 | 9 | **Shift summary report** | A single HTML page rolling up every incident — stat cards, severity colors, a full table |
-| — | **Risk scoring** | Combines rule severity (70%) + threat intel score (30%) into one 0–100 risk score and label |
+| — | **Risk scoring** | Combines rule severity (per attack type) + threat intel score (30%) into one 0–100 risk score and label |
 | — | **Clean attack termination** | Kills the live attack process the instant a detection fires — no trailing noise in your demo |
 | — | **Coverage scorecard** | Exports every result to CSV: scenario, detected (Y/N), time-to-detect, risk score |
 
@@ -114,23 +114,34 @@ Always run from the **project root** (not from inside `lab/` or `orchestrator/`)
 python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml
 ```
 
-Available scenarios:
+### SQLi scenario: interactive technique selection
+
+Running the SQLi scenario prompts you to choose which sub-technique to test:
+
+Which SQLi technique to test? (B/b = boolean-blind, U/u = UNION-based, T/t = time-based):
+
+
+- `B` / `b` → boolean-blind (targets the login endpoint)
+- `U` / `u` → UNION-based (targets the product search endpoint, with `--dbms=SQLite --prefix --suffix`)
+- `T` / `t` → time-based blind (targets the login endpoint)
+
+Each maps to its own sqlmap command under `commands_by_technique` in `scenarios/web_sqli_juiceshop.yaml`. Anything other than B/b/U/u/T/t exits immediately with an error — no attack is launched on invalid input.
+
+Other scenarios:
 
 ```bash
-python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml       # SQLi (all 4 sub-types)
 python -m orchestrator.run scenarios/web_xss_juiceshop.yaml        # XSS
 python -m orchestrator.run scenarios/web_dir_bruteforce.yaml       # Directory brute-force
 python -m orchestrator.run scenarios/recon_nmap_scan.yaml          # Nmap port scan (see note below)
 ```
 
 **Expected output:**
-```
+
 Running scenario: SQLi Login Bypass - Juice Shop
 Watching log: lab/juiceshop_access.log (timeout 120s)
 DETECTED (boolean_blind) — new ticket WEB-20261212-180749-07a7
 DETECTED in 3.6s — ticket WEB-20261212-180749-07a7
 Stopping attack process...
-```
 
 ### Note on the directory brute-force scenario
 
@@ -173,11 +184,18 @@ python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml
 python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml
 python -m orchestrator.run scenarios/web_sqli_juiceshop.yaml
 ```
-First run creates a new ticket; the next two should say `Correlated into existing ticket ... (hit #2)` / `(hit #3)` — same ticket, not three. Note: dedup only collapses hits within a short correlation window (30s) — runs spaced further apart will correctly create separate tickets.
+(Enter the same technique letter each time.) First run creates a new ticket; the next two should say `Correlated into existing ticket ... (hit #2)` / `(hit #3)` — same ticket, not three. Note: dedup only collapses hits within a short correlation window (30s) — runs spaced further apart will correctly create separate tickets.
 
 ```bash
 sqlite3 triage/tickets.db "SELECT ticket_id, attacker_ip, hit_count FROM tickets ORDER BY created_at DESC LIMIT 1;"
 ```
+
+### Confirm scenario_id/domain vary correctly across scenarios
+
+```bash
+sqlite3 triage/tickets.db "SELECT ticket_id, scenario_id, domain FROM tickets;"
+```
+Expect different `scenario_id`/`domain` values per scenario (e.g. `WEB-001`/`web` for SQLi vs `RECON-002`/`recon` for Nmap) — ticket IDs are now prefixed by domain (e.g. `RECON-...` for recon scenarios).
 
 ### Severity report (Feature 6)
 
@@ -265,3 +283,4 @@ Deferred intentionally to keep this project tightly scoped — see [`docs/roadma
 - PDF ticket export
 - Automated active response (auto-blocking malicious IPs)
 - Additional domains (forensics, password security, traffic analysis)
+- SSH brute-force detection (deferred — required cross-machine log access to the target VM's `/var/log/auth.log` that was out of scope for this submission)
