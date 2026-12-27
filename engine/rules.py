@@ -1,6 +1,7 @@
 import re
 import time
 from collections import defaultdict
+from urllib.parse import unquote_plus
 
 SQLI_PATTERNS = {
     "boolean_blind": re.compile(
@@ -28,11 +29,24 @@ SQLI_RULE_IDS = {
     "error_based": "100101d",
 }
 
+# def match_sqli(log_line: str):
+#     for sub_type, pattern in SQLI_PATTERNS.items():
+#         match = pattern.search(log_line)
+#         if match:
+#             return match.group(0), sub_type, SQLI_RULE_IDS[sub_type]
+#     return None, None, None
+
 def match_sqli(log_line: str):
-    for sub_type, pattern in SQLI_PATTERNS.items():
-        match = pattern.search(log_line)
-        if match:
-            return match.group(0), sub_type, SQLI_RULE_IDS[sub_type]
+    candidates = [log_line]
+    decoded = unquote_plus(log_line)
+    if decoded != log_line:
+        candidates.append(decoded)
+
+    for text in candidates:
+        for sub_type, pattern in SQLI_PATTERNS.items():
+            match = pattern.search(text)
+            if match:
+                return match.group(0), sub_type, SQLI_RULE_IDS[sub_type]
     return None, None, None
 
 XSS_PATTERN = re.compile(r"(<script|onerror\s*=|onload\s*=|javascript:)", re.IGNORECASE)

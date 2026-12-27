@@ -21,6 +21,16 @@ SEVERITY_BY_TYPE = {
     "dir_bruteforce": 6,
 }
 
+VALID_TECHNIQUES = {"B", "U", "T"}
+
+def prompt_for_technique():
+    raw = input("Which SQLi technique to test? (B/b = boolean-blind, U/u = UNION-based, T/t = time-based): ").strip()
+    technique = raw.upper()
+    if technique not in VALID_TECHNIQUES:
+        print(f"ERROR: '{raw}' is not a valid technique. Expected one of: B, b, U, u, T, t.")
+        sys.exit(1)
+    return technique
+
 def extract_ip(log_line: str):
     ip_match = re.search(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", log_line)
     return ip_match.group(0) if ip_match else "unknown"
@@ -56,11 +66,30 @@ def run_scenario(scenario_path: str):
     log_path = scenario["detection"]["expect_log_source"]
     default_rule_id = scenario["detection"]["expect_rule_id"]
     timeout = scenario["detection"].get("timeout_seconds", 120)
-    attack_command = scenario["attack"]["command"]
+    # attack_command = scenario["attack"]["command"]
+    # not_found_status = scenario.get("not_found_status", 404)
+    # scenario_id = scenario.get("scenario_id", "WEB-001")
+    # domain = scenario.get("domain", "web")
+
+    commands_by_technique = scenario["attack"].get("commands_by_technique")
+    attack_command = scenario["attack"].get("command", "")
     not_found_status = scenario.get("not_found_status", 404)
     scenario_id = scenario.get("scenario_id", "WEB-001")
     domain = scenario.get("domain", "web")
 
+    if attack_type == "sqli" and commands_by_technique:
+        technique = prompt_for_technique()
+        attack_command = commands_by_technique.get(technique, attack_command)
+        print(f"Using --technique={technique}")
+    elif attack_type == "sqli" and "TECHNIQUE_PLACEHOLDER" in attack_command:
+        technique = prompt_for_technique()
+        attack_command = attack_command.replace("TECHNIQUE_PLACEHOLDER", technique)
+        print(f"Using --technique={technique}")
+    
+    # if attack_type == "sqli" and "TECHNIQUE_PLACEHOLDER" in attack_command:
+    #     technique = prompt_for_technique()
+    #     attack_command = attack_command.replace("TECHNIQUE_PLACEHOLDER", technique)
+    #     print(f"Using --technique={technique}")
     print(f"Running scenario: {scenario.get('name', scenario_path)}")
     print(f"Watching log: {log_path} (timeout {timeout}s)")
 
@@ -74,7 +103,12 @@ def run_scenario(scenario_path: str):
                 stop_attack_process(attack_proc)
                 return None
 
+            # if line is None:
+            #     continue
             if line is None:
+                if attack_proc.poll() is not None:
+                    print("NOT DETECTED - attack process exited")
+                    return None
                 continue
 
             sub_type = None
